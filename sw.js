@@ -1,4 +1,4 @@
-const V='na-v1',CORE=['./','index.html','app.css','app.js','config.js','manifest.webmanifest','fonts/inter.woff2','fonts/instrument-serif.woff2','fonts/instrument-serif-italic.woff2','fonts/plex-arabic-400.woff2','fonts/plex-arabic-600.woff2','icons/180.png','icons/192.png','icons/512.png'];
+const V='na-v2',CORE=['./','index.html','app.css','app.js','config.js','manifest.webmanifest','fonts/inter.woff2','fonts/instrument-serif.woff2','fonts/instrument-serif-italic.woff2','fonts/plex-arabic-400.woff2','fonts/plex-arabic-600.woff2','icons/180.png','icons/192.png','icons/512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('na-v')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
